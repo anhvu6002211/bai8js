@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Buổi 8 - Bài 1</title>
+</head>
+<body>
+	<h1>Buổi 8 - Bài 1</h1>
+	<h2>Function Declaration (hoisting) & Arrow Function</h2>
+	<p>Mở F12 → Console để xem kết quả.</p>
+	<div style="max-width:700px;margin:16px;">
+		<h3>thuVien </h3>
+		<label>Tiêu đề: <input id="inp-tieuDe" type="text"></label><br>
+		<label>Tác giả: <input id="inp-tacGia" type="text"></label><br>
+		<label>Năm xuất bản: <input id="inp-nam" type="number"></label><br>
+		<button id="btn-them">Thêm sách</button>
+		<button id="btn-tim">Tìm sách</button>
+		<button id="btn-muon">Mượn sách</button>
+		<button id="btn-reset">Xoá log</button>
+
+		<h4>Log</h4>
+		<pre id="log" style="background:#f4f4f4;padding:8px;height:200px;overflow:auto;"></pre>
+	</div>
+
+	<script src="bai1.js"></script>
+
+	<script>
+		const $ = id => document.getElementById(id);
+		const logEl = $('log');
+		function log(...args) { logEl.textContent += args.join(' ') + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+
+		$('btn-them').addEventListener('click', ()=>{
+			const t = $('inp-tieuDe').value.trim();
+			const a = $('inp-tacGia').value.trim();
+			const n = $('inp-nam').value ? Number($('inp-nam').value) : null;
+			const s = thuVien.themSach({ tieuDe: t, tacGia: a, namXuatBan: n });
+			log('Thêm:', JSON.stringify(s));
+		});
+
+		$('btn-tim').addEventListener('click', ()=>{
+			const t = $('inp-tieuDe').value.trim();
+			const s = thuVien.timSach(t);
+			log('Tìm:', s ? JSON.stringify(s) : 'Không tìm thấy');
+		});
+
+		$('btn-muon').addEventListener('click', ()=>{
+			const t = $('inp-tieuDe').value.trim();
+			const s = thuVien.muonSach(t);
+			log('Mượn:', s ? JSON.stringify(s) : 'Không mượn được');
+		});
+
+		$('btn-reset').addEventListener('click', ()=>{ logEl.textContent = ''; });
+
+		// preload sample to make testing easier
+		if (thuVien && thuVien.danhSachSach && thuVien.danhSachSach.length===0) {
+			thuVien.themSach({ tieuDe: 'Lập trình JS', tacGia: 'Nguyen A', namXuatBan: 2024 });
+			thuVien.themSach({ tieuDe: 'Dữ liệu lớn', tacGia: 'Tran B', namXuatBan: 2021 });
+			log('Đã preload sample sách.');
+		}
+	</script>
+</body>
+</html>
